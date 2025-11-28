@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박지훈 | 개인 홈페이지</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React / ReactDOM CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Glassmorphism + Smooth -->
+  <style>
+    body {
+      background: #f7f7f7;
+    }
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="font-sans text-gray-800">
+
+<div id="root"></div>
+
+<script type="text/javascript">
+  const { useState } = React;
+
+  function App() {
+    return (
+      <div className="w-full flex flex-col items-center">
+        
+        {/* Hero */}
+        <section className="w-full min-h-screen flex flex-col justify-center items-center text-center px-6">
+          <div className="glass p-12 rounded-3xl max-w-3xl">
+            <h1 className="text-5xl font-bold mb-4">
+              박지훈
+            </h1>
+            <p className="text-2xl font-semibold mb-2">
+              영광중앙초등학교 교사
+            </p>
+            <p className="text-xl font-medium text-gray-600">
+              Apple Distinguished Educator
+            </p>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="py-20 w-full flex justify-center">
+          <div className="max-w-4xl glass rounded-3xl p-10">
+            <h2 className="text-3xl font-bold mb-6">나는 어떤 선생님인가요?</h2>
+            <p className="leading-relaxed mb-4">
+              교육은 학생들이 스스로 만들어가는 과정이라고 믿습니다. 교사는 단순한 지식 전달자가 아닌, 학생의 성장을 설계하고 조력하며 방향을 제시하는 존재라고 생각합니다.
+            </p>
+            <p className="leading-relaxed mb-4">
+              저는 다양한 활동과 도구를 활용해 학생들이 자신의 생각을 표현하고, 스스로 탐색하며 발견하는 학습을 지향합니다. 이러한 경험들이 학생의 잠재력을 확장시키고, 미래 사회에서 필요한 창의적 역량을 기르는 데 큰 역할을 한다고 확신합니다.
+            </p>
+            <p className="leading-relaxed">
+              학생이 배우는 순간의 즐거움, 성취감, 몰입을 만들어내는 교육. 이것이 제가 추구하는 혁신 교육의 모습입니다.
+            </p>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="py-20 w-full flex justify-center">
+          <div className="max-w-4xl">
+            <h2 className="text-3xl font-bold mb-10 text-center">Experience & Awards</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[
+                "Apple Professional Specialist",
+                "Apple Distinguished Educator",
+                "교육청 수업혁신 연구회 강사",
+                "학생 창의융합 프로젝트 운영",
+                "교원 연수 및 교수·학습 컨설팅 다수"
+              ].map((item, idx) => (
+                <div key={idx} className="glass p-6 rounded-2xl text-center font-medium">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Lectures */}
+        <section id="lectures" className="py-20 w-full flex justify-center">
+          <div className="max-w-4xl glass p-10 rounded-3xl text-center">
+            <h2 className="text-3xl font-bold mb-4">Lectures</h2>
+            <p className="text-gray-600 text-lg">
+              교육 연수, 디지털 리터러시, 애플 교육, 혁신 수업 디자인 등 다양한 강의를 진행하고 있습니다.  
+              (세부 소개 내용은 추후 업데이트 예정)
+            </p>
+          </div>
+        </section>
+
+        {/* Links */}
+        <section id="links" className="py-20 w-full flex justify-center">
+          <div className="max-w-4xl glass p-10 rounded-3xl text-center">
+            <h2 className="text-3xl font-bold mb-4">Links</h2>
+            <p className="text-gray-600 text-lg">
+              프로젝트, 강의 자료 및 SNS 링크는 추후 업데이트될 예정입니다.
+            </p>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="py-20 w-full flex justify-center">
+          <div className="max-w-4xl glass p-10 rounded-3xl text-center">
+            <h2 className="text-3xl font-bold mb-6">Contact</h2>
+            <p className="text-lg mb-6">강의·연수·컨설팅 문의는 이메일로 연락 주세요.</p>
+            <a
+              href="mailto:supermutal@naver.com"
+              className="px-8 py-4 bg-black text-white rounded-full font-semibold hover:bg-gray-800 transition"
+            >
+              supermutal@naver.com
+            </a>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-10 text-center text-gray-500 text-sm">
+          Apple Professional Specialist, Apple Distinguished Educator  
+          <br /> © 2025 Park Ji Hoon. All Rights Reserved.
+        </footer>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>
